@@ -11,16 +11,32 @@ public class playerMovement : MonoBehaviour
     bool isMovingRight;
     int speed = GlobalVariables.playerSpeed;
 
+    [SerializeField] Animator animation;
+
+    [SerializeField] SpriteRenderer sprite;
+
     // Start is called once before the first execution of =Update after the MonoBehaviour is created
     void Start()
     {
         rb = GetComponent<Rigidbody>();
+        animation = GetComponent<Animator>();
+        sprite = GetComponent<SpriteRenderer>();
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        animation.SetBool("isWalking", !Mathf.Approximately(movementX, 0f));
+        if(isMovingRight && movementX < 0)
+        {
+            isMovingRight = false;
+            sprite.flipX = true;
+        }
+        else if(!isMovingRight && movementX >0)
+        {
+            isMovingRight = true;
+            sprite.flipX = false;
+        }
     }
 
     private void FixedUpdate()
@@ -28,6 +44,7 @@ public class playerMovement : MonoBehaviour
         float xMoveDistance = movementX * speed * Time.fixedDeltaTime;
         float yMoveDistance = movementY * speed * Time.fixedDeltaTime;
         transform.position = new Vector2(transform.position.x + xMoveDistance, transform.position.y + yMoveDistance);
+
     }
 
     void OnMove(InputValue value)

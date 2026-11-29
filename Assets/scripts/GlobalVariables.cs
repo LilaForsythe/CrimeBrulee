@@ -34,7 +34,7 @@ public class GlobalVariables : MonoBehaviour
         IngredientStock.ClearAll(); 
     }
     //upgradables
-    [SerializeField] public static int shoppingTime = 10;
+    [SerializeField] public static int shoppingTime = 12;
     [SerializeField] public static int playerSpeed = 10;
     [SerializeField] public static float multiplierChance = 1;
 

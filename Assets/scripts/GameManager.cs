@@ -94,27 +94,31 @@ public class GameManager : MonoBehaviour
         {
             timerText = GetComponent<TextMeshProUGUI>();
         }
-        while (timeRemaining > 0 && timerText != null)
+        while (timeRemaining > 0 && timerText != null && !isTransitioning)
         {
-            if(IngredientStock.HasEverything() && GlobalVariables.currentPhase == Phases.Groceries)
+            /*if(IngredientStock.HasEverything() && GlobalVariables.currentPhase == Phases.Groceries)
             {
                 GlobalVariables.Escape();
-            }
+            }*/
             timeRemaining--;
             timerText.text = "Time Remaining: " + timeRemaining;
             yield return new WaitForSeconds(1);
         }
-        if (timeRemaining == 0) //player is caught
+            if (timeRemaining <= 0 && !isTransitioning) //player is caught
         {
+            isTransitioning = true;
+    
             audio.PlayOneShot(fail1);
             //indicate that the phase is over, we can do this with text
             Debug.Log("TIMES UP");
             //wait a couple seconds
             audio.PlayOneShot(fail2);
-            if (backgroundMusicScript.instance == null) //if no music
+            if (backgroundMusicScript.instance!= null) //if no music
             {
                 backgroundMusicScript.instance.PlayMusic(); //play
             }
+
+            yield return new WaitForSeconds(2);
             GlobalVariables.GetCaught();
             /*GlobalVariables.currentPhase = Phases.Break;
             IngredientStock.ClearAll(); // clear all the ingredients you have
@@ -134,7 +138,7 @@ public class GameManager : MonoBehaviour
                 audio.PlayOneShot(success); //play the success soundA
             }
             yield return new WaitForSeconds(2);
-            if (backgroundMusicScript.instance == null) //if no music
+            if (backgroundMusicScript.instance != null) //if no music
             {
                 backgroundMusicScript.instance.PlayMusic(); //play
             }

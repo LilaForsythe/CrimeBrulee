@@ -11,7 +11,7 @@ public class SceneLoader : MonoBehaviour
     public void StartNewGame()
     {
         GlobalVariables.ResetAll();
-        SceneManager.LoadScene("pastryShopScene");
+        SceneManager.LoadScene("ContextScene");
     }
 
 }

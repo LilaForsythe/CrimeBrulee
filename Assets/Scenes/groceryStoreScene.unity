@@ -1497,6 +1497,7 @@ MonoBehaviour:
   phaseText: {fileID: 1304589675}
   dayText: {fileID: 0}
   moneyText: {fileID: 0}
+  ordersFilledText: {fileID: 0}
   clockSlider: {fileID: 332849366}
 --- !u!4 &958637865
 Transform:
@@ -5083,6 +5084,10 @@ PrefabInstance:
       propertyPath: speed
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: -4613329574190531386, guid: b9e8e8e33b383ed42960352f69cd7f17, type: 3}
+      propertyPath: animation
+      value: 
+      objectReference: {fileID: 5013969139073867059}
     - target: {fileID: -427781521699848826, guid: b9e8e8e33b383ed42960352f69cd7f17, type: 3}
       propertyPath: m_DefaultActionMap
       value: groceryStoreActions
@@ -5097,15 +5102,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5018913314860991335, guid: b9e8e8e33b383ed42960352f69cd7f17, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5018913314860991335, guid: b9e8e8e33b383ed42960352f69cd7f17, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5018913314860991335, guid: b9e8e8e33b383ed42960352f69cd7f17, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5018913314860991335, guid: b9e8e8e33b383ed42960352f69cd7f17, type: 3}
       propertyPath: m_LocalPosition.x
@@ -5161,6 +5166,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1987034923337063343, guid: b9e8e8e33b383ed42960352f69cd7f17, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5013969139073867049}
+    - targetCorrespondingSourceObject: {fileID: 1987034923337063343, guid: b9e8e8e33b383ed42960352f69cd7f17, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5013969139073867059}
   m_SourcePrefab: {fileID: 100100000, guid: b9e8e8e33b383ed42960352f69cd7f17, type: 3}
 --- !u!1 &5013969139073867048 stripped
 GameObject:
@@ -5199,6 +5207,28 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5018913314860991335, guid: b9e8e8e33b383ed42960352f69cd7f17, type: 3}
   m_PrefabInstance: {fileID: 5013969139073867047}
   m_PrefabAsset: {fileID: 0}
+--- !u!95 &5013969139073867059
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5013969139073867048}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: a1c7b5a3fd3aaa14092b6095a214f40e, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1001 &5020652113302904705
 PrefabInstance:
   m_ObjectHideFlags: 0
