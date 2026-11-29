@@ -13,6 +13,7 @@ public class GlobalVariables : MonoBehaviour
 
     public static int day = 1;
     public static int money = 0;
+    public static int ordersFilled = 0;
     public static int timesCaught = 0;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -28,6 +29,7 @@ public class GlobalVariables : MonoBehaviour
         day = 1;
         money = 0;
         timesCaught = 0;
+        ordersFilled = 0;
         OrderBook.acceptedOrders.Clear();
         IngredientStock.ClearAll(); 
     }
@@ -76,6 +78,11 @@ public class GlobalVariables : MonoBehaviour
     public static void AddMoney(int amount)
     {
         money += amount;
+    }
+
+    public static void IncOrders()
+    {
+        ordersFilled++;
     }
 
     public static void PayFine()

@@ -211,6 +211,7 @@ public class CustomerManager : MonoBehaviour
         GlobalVariables.AddMoney(price);
         Debug.Log("Served " + RecipeName(order.recipe) + " for " + price + " gold");
         OrderBook.acceptedOrders.Remove(order);
+        GlobalVariables.IncOrders();
         SendCurrentAway();
     }
     void SendCurrentAway()

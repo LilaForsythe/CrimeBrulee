@@ -2752,6 +2752,7 @@ MonoBehaviour:
   phaseText: {fileID: 1581134733}
   dayText: {fileID: 1297919983}
   moneyText: {fileID: 1994827623}
+  ordersFilledText: {fileID: 1406614642}
   clockSlider: {fileID: 0}
 --- !u!4 &1829992180
 Transform:

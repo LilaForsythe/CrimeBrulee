@@ -15,6 +15,7 @@ public class GameManager : MonoBehaviour
     public TextMeshProUGUI phaseText;
     [SerializeField] private TextMeshProUGUI dayText;
     [SerializeField] private TextMeshProUGUI moneyText;
+    [SerializeField] private TextMeshProUGUI ordersFilledText;
     [SerializeField] private Slider clockSlider;
     private int totalTime = GlobalVariables.shoppingTime;
     private int timeRemaining;
@@ -72,6 +73,10 @@ public class GameManager : MonoBehaviour
             if (moneyText != null)
             {
                 moneyText.text = "Gold: " + GlobalVariables.money + " / " + GlobalVariables.RentDue();
+            }
+            if(ordersFilledText != null)
+            {
+                ordersFilledText.text = "Orders Filled: " + GlobalVariables.ordersFilled;
             }
         }
         if (!isTransitioning && IngredientStock.HasEverything() && GlobalVariables.currentPhase == Phases.Groceries)
