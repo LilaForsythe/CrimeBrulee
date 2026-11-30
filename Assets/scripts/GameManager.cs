@@ -104,7 +104,7 @@ public class GameManager : MonoBehaviour
             timerText.text = "Time Remaining: " + timeRemaining;
             yield return new WaitForSeconds(1);
         }
-            if (timeRemaining <= 0 && !isTransitioning) //player is caught
+        if (timeRemaining <= 0 && !isTransitioning) //player is caught
         {
             isTransitioning = true;
     

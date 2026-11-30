@@ -228,6 +228,10 @@ public class KitchenManager : MonoBehaviour
             clicks = 0;
             mixerBar.value = 0f;
         }
+        if(stage == Stage.Mixed)
+        {
+            return;
+        }
         if(stage != Stage.Mixing)
         {
             ShowMessage("Not ready to be mixed");
@@ -260,6 +264,10 @@ public class KitchenManager : MonoBehaviour
             stage = Stage.Shaping;
             clicks = 0;
             boardBar.value = 0f;
+        }
+        if(stage == Stage.Shaped)
+        {
+            return;
         }
         if(stage != Stage.Shaping)
         {
@@ -364,7 +372,7 @@ public class KitchenManager : MonoBehaviour
         switch(stage)
         {
             case Stage.Selected:
-                return "Drag ingredients into mixer or click to start";
+                return "Click mixer to mix ingredients together";
             case Stage.Mixing:
                 return "Continue clicking to mix";
             case Stage.Mixed:
@@ -403,7 +411,7 @@ public class KitchenManager : MonoBehaviour
     void ShowMessage(string newMessage)
     {
         message = newMessage;
-        messageTimer = 2f;
+        messageTimer = 1f;
     }
 
     void ResetBars()

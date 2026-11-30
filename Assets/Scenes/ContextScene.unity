@@ -540,7 +540,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: In this game you play as a humble cat trying to run a pastry business. However, you are broke :( In order to be able to pay rent you need to rob your local grocery store each day to get the ingredients for your pastries. Each order gets you 25 gold per ingredient but each time you get caught by the cops you have to pay a fine of 100 gold. Each week you have a higher rent you need to pay :0 Good Luck!!
+  m_text: In this game you play as a humble cat trying to run a pastry business. \nHowever, you are broke :( \nIn order to be able to pay rent you need to rob your local grocery store each day to get the ingredients for your pastries. \nEach order gets you 25 gold per ingredient.\nEach time you get caught by the cops you have to pay a fine of 100 gold. \nEach week you have a higher rent you need to pay :0 \nGood Luck!!
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2e9372b6da674a94da160de0c2aa2dec, type: 2}
   m_sharedMaterial: {fileID: 8252767688348347681, guid: 2e9372b6da674a94da160de0c2aa2dec, type: 2}
@@ -567,14 +567,14 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 31
+  m_fontSizeBase: 31
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
+  m_HorizontalAlignment: 2
   m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0

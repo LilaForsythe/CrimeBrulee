@@ -118,7 +118,7 @@ public class GlobalVariables : MonoBehaviour
         OrderBook.acceptedOrders.Clear();
         IngredientStock.ClearAll();
         PayFine();
-        FinishDay(Phases.Break);
+        FinishDay(Phases.Break, "CaughtScene");
     }
 
     // Collected everything: bake tomorrow (or skip to Break if no orders were taken)
@@ -127,22 +127,22 @@ public class GlobalVariables : MonoBehaviour
         Debug.Log("Got away with everything!");
         if (OrderBook.acceptedOrders.Count > 0)
         {
-            FinishDay(Phases.Baking);
+            FinishDay(Phases.Baking, "EscapeScene");
         }
         else
         {
-            FinishDay(Phases.Break);
+            FinishDay(Phases.Break, "pastryShopScene");
         }
     }
-    public static void FinishDay(Phases nextPhase)
+    public static void FinishDay(Phases nextPhase, string resultScene)
     {
-        if(!GlobalVariables.EndDay())
+        if(!EndDay())
         {
-            GlobalVariables.currentPhase = Phases.Menu;
+            currentPhase = Phases.Menu;
             SceneManager.LoadScene("GameOverScene");
             return;
         }
-        GlobalVariables.currentPhase = nextPhase;
-        SceneManager.LoadScene("pastryShopScene");
+        currentPhase = nextPhase;
+        SceneManager.LoadScene(resultScene);
     }
 }
