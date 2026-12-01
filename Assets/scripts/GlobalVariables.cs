@@ -13,6 +13,7 @@ public class GlobalVariables : MonoBehaviour
 
     public static int day = 1;
     public static int money = 0;
+    public static int ordersFilled = 0;
     public static int timesCaught = 0;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -28,13 +29,14 @@ public class GlobalVariables : MonoBehaviour
         day = 1;
         money = 0;
         timesCaught = 0;
+        ordersFilled = 0;
         OrderBook.acceptedOrders.Clear();
         IngredientStock.ClearAll(); 
     }
     //upgradables
-    [SerializeField] public static int shoppingTime = 10;
+    [SerializeField] public static int shoppingTime = 12;
     [SerializeField] public static int playerSpeed = 10;
-    [SerializeField] public static int multiplierChance = 1;
+    [SerializeField] public static float multiplierChance = 1;
 
     public static readonly int[,] recipeIngredients = {
         //Fruit tart, Croissant, Chocolate Croissant, Berry Envelope, Berry Strudel, Eclair, Palmier, Cinnamon Roll, Chocolate Chip Cookies, Vanilla Cake
@@ -78,10 +80,15 @@ public class GlobalVariables : MonoBehaviour
         money += amount;
     }
 
+    public static void IncOrders()
+    {
+        ordersFilled++;
+    }
+
     public static void PayFine()
     {
         timesCaught++;
-        money = Mathf.Max(0, money - CaughtFine);
+        money -= CaughtFine;
     }
 
     //called at the end of every day after the robbery
@@ -111,7 +118,7 @@ public class GlobalVariables : MonoBehaviour
         OrderBook.acceptedOrders.Clear();
         IngredientStock.ClearAll();
         PayFine();
-        FinishDay(Phases.Break);
+        FinishDay(Phases.Break, "CaughtScene");
     }
 
     // Collected everything: bake tomorrow (or skip to Break if no orders were taken)
@@ -120,22 +127,22 @@ public class GlobalVariables : MonoBehaviour
         Debug.Log("Got away with everything!");
         if (OrderBook.acceptedOrders.Count > 0)
         {
-            FinishDay(Phases.Baking);
+            FinishDay(Phases.Baking, "EscapeScene");
         }
         else
         {
-            FinishDay(Phases.Break);
+            FinishDay(Phases.Break, "pastryShopScene");
         }
     }
-    public static void FinishDay(Phases nextPhase)
+    public static void FinishDay(Phases nextPhase, string resultScene)
     {
-        if(!GlobalVariables.EndDay())
+        if(!EndDay())
         {
-            GlobalVariables.currentPhase = Phases.Menu;
+            currentPhase = Phases.Menu;
             SceneManager.LoadScene("GameOverScene");
             return;
         }
-        GlobalVariables.currentPhase = nextPhase;
-        SceneManager.LoadScene("pastryShopScene");
+        currentPhase = nextPhase;
+        SceneManager.LoadScene(resultScene);
     }
 }

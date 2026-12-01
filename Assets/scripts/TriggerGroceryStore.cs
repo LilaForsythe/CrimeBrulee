@@ -21,7 +21,14 @@ public class TriggerGroceryStore : MonoBehaviour
         {
             IngredientStock.ClearAll();
             GlobalVariables.currentPhase = Phases.Groceries;
-            SceneManager.LoadScene("groceryStoreScene");
+            if(OrderBook.acceptedOrders.Count != 0)
+            {
+                SceneManager.LoadScene("PreGroceryStore");
+            }
+            else
+            {
+                SceneManager.LoadScene("groceryStoreScene");
+            }
         }
     }
 }

@@ -15,6 +15,7 @@ public class GameManager : MonoBehaviour
     public TextMeshProUGUI phaseText;
     [SerializeField] private TextMeshProUGUI dayText;
     [SerializeField] private TextMeshProUGUI moneyText;
+    [SerializeField] private TextMeshProUGUI ordersFilledText;
     [SerializeField] private Slider clockSlider;
     private int totalTime = GlobalVariables.shoppingTime;
     private int timeRemaining;
@@ -73,6 +74,10 @@ public class GameManager : MonoBehaviour
             {
                 moneyText.text = "Gold: " + GlobalVariables.money + " / " + GlobalVariables.RentDue();
             }
+            if(ordersFilledText != null)
+            {
+                ordersFilledText.text = "Orders Filled: " + GlobalVariables.ordersFilled;
+            }
         }
         if (!isTransitioning && IngredientStock.HasEverything() && GlobalVariables.currentPhase == Phases.Groceries)
         {
@@ -89,28 +94,36 @@ public class GameManager : MonoBehaviour
         {
             timerText = GetComponent<TextMeshProUGUI>();
         }
-        while (timeRemaining > 0 && timerText != null)
+        while (timeRemaining > 0 && timerText != null && !isTransitioning)
         {
+            /*if(IngredientStock.HasEverything() && GlobalVariables.currentPhase == Phases.Groceries)
+            {
+                GlobalVariables.Escape();
+            }*/
             timeRemaining--;
             timerText.text = "Time Remaining: " + timeRemaining;
             yield return new WaitForSeconds(1);
         }
-        if (timeRemaining == 0) //player is caught
+        if (timeRemaining <= 0 && !isTransitioning) //player is caught
         {
+            isTransitioning = true;
+    
             audio.PlayOneShot(fail1);
             //indicate that the phase is over, we can do this with text
             Debug.Log("TIMES UP");
             //wait a couple seconds
             audio.PlayOneShot(fail2);
-            yield return new WaitForSeconds(5);
-            if (backgroundMusicScript.instance == null) //if no music
+            if (backgroundMusicScript.instance!= null) //if no music
             {
                 backgroundMusicScript.instance.PlayMusic(); //play
             }
-            GlobalVariables.currentPhase = Phases.Break;
+
+            yield return new WaitForSeconds(2);
+            GlobalVariables.GetCaught();
+            /*GlobalVariables.currentPhase = Phases.Break;
             IngredientStock.ClearAll(); // clear all the ingredients you have
             //need to clear all the recipes that you have as well
-            SceneManager.LoadScene("PastryShopScene");
+            SceneManager.LoadScene("PastryShopScene");*/
         }
     }
 
@@ -124,13 +137,14 @@ public class GameManager : MonoBehaviour
             {
                 audio.PlayOneShot(success); //play the success soundA
             }
-            yield return new WaitForSeconds(5);
-            if (backgroundMusicScript.instance == null) //if no music
+            yield return new WaitForSeconds(2);
+            if (backgroundMusicScript.instance != null) //if no music
             {
                 backgroundMusicScript.instance.PlayMusic(); //play
             }
-            GlobalVariables.currentPhase = Phases.Baking;
-            SceneManager.LoadScene("PastryShopScene");
+            GlobalVariables.Escape();
+            /*GlobalVariables.currentPhase = Phases.Baking;
+            SceneManager.LoadScene("PastryShopScene");*/
         }
     }
 
