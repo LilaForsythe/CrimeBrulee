@@ -20,6 +20,7 @@ public class GlobalVariables : MonoBehaviour
     static void ResetOnGameStart()
     {
         ResetAll();
+        shoppingTime = 12;
     }
 
     public static void ResetAll()

@@ -17,20 +17,32 @@ public class Register : MonoBehaviour
 
     public void OnMouseDown()
     {
-        Debug.Log("Clicking on the register");
-        switch((int)(GlobalVariables.currentPhase))
+        switch (GlobalVariables.currentPhase)
         {
-            case 1: GlobalVariables.currentPhase = Phases.Serving;
-            //initiate serving phase
+            case Phases.Break:
+                GlobalVariables.currentPhase = Phases.TakingOrders;
                 break;
-            case 2: GlobalVariables.currentPhase = Phases.Break;
-            //stop any continuous serving actions
+
+            case Phases.TakingOrders:
+                GlobalVariables.currentPhase = Phases.Closing;
                 break;
-            case 3: GlobalVariables.currentPhase = Phases.TakingOrders;
-            //initiate taking orders phase
+
+            case Phases.Baking:
+                //only open the shop once every order is baked
+                int total = OrderBook.acceptedOrders.Count;
+                int ready = OrderBook.OrdersWithStatus(OrderStatus.Ready).Count;
+                if (total > 0 && ready == total)
+                {
+                    GlobalVariables.currentPhase = Phases.Serving;
+                }
                 break;
-            case 4: GlobalVariables.currentPhase = Phases.Closing;
-            //stop any continous taking orders actions
+
+            case Phases.Serving:
+                //only go on break once every customer has been served
+                if (OrderBook.OrdersWithStatus(OrderStatus.Ready).Count == 0)
+                {
+                    GlobalVariables.currentPhase = Phases.Break;
+                }
                 break;
         }
 

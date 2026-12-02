@@ -68,9 +68,13 @@ public class GameManager : MonoBehaviour
             if (dayText != null)
             {
                 int daysLeft = GlobalVariables.DaysUntilRent();
-                if (daysLeft == 1)
+                if (daysLeft == 7)
                 {
                     dayText.text = "Day " + GlobalVariables.day + " : Rent due tonight!";
+                }
+                else if (daysLeft == 1)
+                {
+                    dayText.text = "Day " + GlobalVariables.day + " : Rent due tomorrow";
                 }
                 else
                 {

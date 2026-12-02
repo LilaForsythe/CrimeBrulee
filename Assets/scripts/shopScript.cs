@@ -1,7 +1,5 @@
 using UnityEngine;
 using TMPro;
-using Unity.VisualScripting;
-using Unity.Tutorials.Editor;
 
 public class shopScript : MonoBehaviour
 {
