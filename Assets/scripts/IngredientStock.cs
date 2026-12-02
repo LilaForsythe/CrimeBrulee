@@ -129,10 +129,6 @@ public static class IngredientStock
             if (needed > 0)
             {
                 text.Append(ingredientName(ingredient) + " " + Owned(ingredient) + " / " + needed);
-                if (Owned(ingredient) >= needed)
-                {
-                    text.Append(" \u2713");
-                }
                 text.Append("\n");
             }
         }

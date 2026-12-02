@@ -61,7 +61,7 @@ public class GlobalVariables : MonoBehaviour
 
     public static int DaysUntilRent()
     {
-        return 7 - ((day - 1) % 7);
+        return 7 - (day % 7);
     }
 
     public static int PriceOf(Recipes recipe)

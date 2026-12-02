@@ -411,7 +411,7 @@ public class KitchenManager : MonoBehaviour
     void ShowMessage(string newMessage)
     {
         message = newMessage;
-        messageTimer = 1f;
+        messageTimer = 0.5f;
     }
 
     void ResetBars()

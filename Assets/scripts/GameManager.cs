@@ -56,7 +56,14 @@ public class GameManager : MonoBehaviour
         {
             if(phaseText != null)
             {
-                phaseText.text = "Current Phase: " + GlobalVariables.currentPhase.ToString();
+                if(GlobalVariables.currentPhase == Phases.TakingOrders)
+                {
+                    phaseText.text = "Current Phase: Taking Orders";
+                }
+                else
+                {
+                    phaseText.text = "Current Phase: " + GlobalVariables.currentPhase.ToString();
+                }
             }
             if (dayText != null)
             {
@@ -118,7 +125,7 @@ public class GameManager : MonoBehaviour
                 backgroundMusicScript.instance.PlayMusic(); //play
             }
 
-            yield return new WaitForSeconds(2);
+            yield return new WaitForSeconds(0.1f);
             GlobalVariables.GetCaught();
             /*GlobalVariables.currentPhase = Phases.Break;
             IngredientStock.ClearAll(); // clear all the ingredients you have
@@ -137,7 +144,7 @@ public class GameManager : MonoBehaviour
             {
                 audio.PlayOneShot(success); //play the success soundA
             }
-            yield return new WaitForSeconds(2);
+            yield return new WaitForSeconds(0.1f);
             if (backgroundMusicScript.instance != null) //if no music
             {
                 backgroundMusicScript.instance.PlayMusic(); //play

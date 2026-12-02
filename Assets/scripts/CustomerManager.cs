@@ -285,7 +285,7 @@ public class CustomerManager : MonoBehaviour
                     instructionText.text = "Accept or decline the order";
                     return;
                 }
-                instructionText.text = "wait for next customer to arrive or click the register to close for the day";
+                instructionText.text = "Wait for next customer to arrive or click the register to close for the day";
                 return;
             case Phases.Closing:
                 if(OrderBook.acceptedOrders.Count == 0)
@@ -307,7 +307,7 @@ public class CustomerManager : MonoBehaviour
             case Phases.Serving:
                 if(customerAtCounter)
                 {
-                    instructionText.text = "Click serve or drag finished order to the customer";
+                    instructionText.text = "Click serve to give the customer their order";
                     return;
                 }
                 if(OrderBook.OrdersWithStatus(OrderStatus.Ready).Count == 0)
