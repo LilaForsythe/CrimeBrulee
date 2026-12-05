@@ -1,11 +1,14 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using UnityEngine.Audio;
 
-public class SettingsMenu : MonoBehaviour
+public class Settings : MonoBehaviour
 {
     [SerializeField] private Slider robberyTimeSlider;
     [SerializeField] private TextMeshProUGUI robberyTimeText;
+
+    [SerializeField] private Slider volumeSlider;
 
     private const int MinRobberyTime = 10;
     private const int MaxRobberyTime = 30;
@@ -21,6 +24,15 @@ public class SettingsMenu : MonoBehaviour
         UpdateText();
 
         robberyTimeSlider.onValueChanged.AddListener(SetRobberyTime);
+
+        if (volumeSlider != null)
+        {
+            volumeSlider.minValue = 0f;
+            volumeSlider.maxValue = 1f;
+            volumeSlider.wholeNumbers = false;
+            volumeSlider.value = AudioListener.volume;
+            volumeSlider.onValueChanged.AddListener(SetVolume);
+        }
     }
 
     public void SetRobberyTime(float value)
@@ -35,5 +47,10 @@ public class SettingsMenu : MonoBehaviour
         {
             robberyTimeText.text = "Robbery Time: " + GlobalVariables.shoppingTime + "s";
         }
+    }
+
+    public void SetVolume(float value)
+    { 
+        AudioListener.volume = value;
     }
 }
