@@ -520,7 +520,7 @@ MonoBehaviour:
   m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 960, y: 600}
   m_ScreenMatchMode: 0
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
@@ -628,10 +628,10 @@ RectTransform:
   - {fileID: 1795096155}
   m_Father: {fileID: 533847147}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 6.2067, y: 15.770393}
-  m_SizeDelta: {x: 750, y: 341.5568}
+  m_AnchorMin: {x: 0.04875, y: 0.13046314}
+  m_AnchorMax: {x: 0.96375, y: 0.9620001}
+  m_AnchoredPosition: {x: 1.2066956, y: -2.2296143}
+  m_SizeDelta: {x: 18, y: 13.556793}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &636385054
 MonoBehaviour:
